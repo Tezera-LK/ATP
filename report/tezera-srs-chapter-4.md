@@ -30,6 +30,8 @@ The stakeholders come from the rich picture on page 3 of the project proposal, t
 - **Containing system** holds the services Tezera connects to and the groups it works next to: AWS, PayHere, Dialog e-SMS, push and email, Instagram and WhatsApp for sharing, the ticket sellers organisers already use, the venues, and the partner organisers planned for the pilot.
 - **Wider environment** holds those who are affected by Tezera or set its rules without using it: regulators, advisers, the event industry, competitors and bad actors.
 
+Each stakeholder's colour gives its role in Table 15. The arrows show the main interactions: an arrow that ends on the 'Our system' line acts on Tezera as a whole, and red dashed arrows mark harm or competition.
+
 ### 4.2.2 Stakeholder Descriptions
 
 *Table 15: Stakeholder descriptions*
