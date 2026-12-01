@@ -15,7 +15,10 @@
 // native shapes; full sentences, extra facts and the speaker for each slide live in the notes.
 // No speaker name tags and no eyebrow labels on slides.
 // Facts come from the PRD v7, the proposal, the survey analysis, the personas, the work items page, the
-// code repo's dev branch and a Jira dashboard export, all as of 23 Nov 2026. [Bracketed] text = the team fills in.
+// code repo's dev branch and a Jira dashboard export, as of 23 Nov 2026; code facts, git counts and screenshots
+// updated 1 Dec 2026 (Jira and task counts still 23 Nov). No live demo (1 Dec, user): section 05 shows the
+// design system instead, from screenshots in presentation/assets/screens (landing from dev.tezera.lk; sign-up
+// and portal from the dev branch run locally in preview mode). [Bracketed] text = the team fills in.
 
 const path = require("path");
 const pptxgen = require("pptxgenjs");
@@ -135,12 +138,12 @@ async function main() {
     const f = path.join(HERE, "assets/team", n + ".png");
     people[n] = { big: await rounded(f, 460, 520, 52), dot: await rounded(f, 200, 200, 100), sq: await rounded(f, 240, 240, 56) };
   }
-  // Screenshots keep their own aspect ratio (the sign-up capture loses a 40px scrollbar strip).
+  // Screenshots keep their own aspect ratio.
   const shot = async (n) => {
     const f = path.join(HERE, "assets/screens", n + ".png");
     const m = await sharp(f).metadata();
-    const crop = n === "signup" ? 40 : 0, ratio = m.height / (m.width - crop);
-    return { data: await rounded(f, 1600, Math.round(1600 * ratio), 28, "left", crop), ratio };
+    const ratio = m.height / m.width;
+    return { data: await rounded(f, 1600, Math.round(1600 * ratio), 20, "left"), ratio };
   };
 
   for (const [k, P] of Object.entries(PAL)) {
@@ -193,13 +196,13 @@ async function main() {
   {
     const s = add("ORG", S);
     const P = PAL.ORG;
-    title(s, "Five of us, five parts of the talk");
+    title(s, "The tezera team");
     const team = [
       ["navindu", "Navindu", "Ranwatte", "Development team", "Problem and solution"],
       ["danella", "Danella", "De Cruz", "Scrum Master", "Agile approach"],
       ["damian", "Damian", "De Cruz", "Product Owner", "Requirements"],
       ["yevan", "Yevan", "Dewathanthriarachchi", "Development team", "Architecture"],
-      ["reshan", "Reshan", "Tennekoon", "Development team", "Demo and next steps"],
+      ["reshan", "Reshan", "Tennekoon", "Development team", "Design and next steps"],
     ];
     const cw = 2.3, gap = (CW - 5 * cw) / 4;
     team.forEach(([id, first, last, role, part], i) => {
@@ -435,7 +438,7 @@ async function main() {
   {
     const s = add("VEN", S);
     const P = PAL.VEN;
-    title(s, "From a brief to running code in eight weeks");
+    title(s, "From a brief to running code in nine weeks");
     const ms = [
       ["30 Sep", "Brief, PRD v1"],
       ["4–8 Oct", "3 surveys"],
@@ -443,7 +446,7 @@ async function main() {
       ["22 Oct", "Jira board"],
       ["28 Oct", "Wireframes"],
       ["20 Nov", "Sign-in built"],
-      ["23 Nov", "Docs match code"],
+      ["30 Nov", "API on its database"],
     ];
     const ly = TOP + 0.72, seg = CW / ms.length;
     s.addShape(pres.ShapeType.line, { x: MX + seg / 2, y: ly, w: CW - seg, h: 0, line: { color: P.deep, width: 2.5 } });
@@ -453,7 +456,7 @@ async function main() {
       tile(s, x + seg / 2 - 0.15, ly - 0.15, 0.3, i % 2 ? P.slate : P.deep);
       text(s, l, x + 0.05, ly + 0.3, seg - 0.1, 0.7, { size: 16, color: P.muted, align: "center" });
     });
-    const st = [["63", "Jira items done"], ["23", "PRs merged"], ["101", "commits on dev"]];
+    const st = [["63", "Jira items done"], ["33", "PRs merged"], ["115", "commits on dev"]];
     st.forEach(([n, l], i) => {
       const x = MX + i * 2.15;
       box(s, x, 3.95, 1.98, 2.4, i === 0 ? P.p : P.card, { shadow: i !== 0 });
@@ -470,8 +473,8 @@ async function main() {
     });
     s.addNotes(
       "SPEAKER: Danella (about 45 seconds).\n" +
-        "Here's how the work has gone. 30 Sep: project brief and PRD version 1. 4–8 Oct: three surveys, 46 responses. 15 Oct: personas, user stories and the backlog (PRD version 6), and the first code commit the same day. 22 Oct: the backlog imported into Jira. 28 Oct: organiser portal wireframes. 18–20 Nov: sign-in and the database built, and the stack fixed in PRD version 7. 23 Nov: every document checked against the code.\n" +
-        "Jira shows 63 items done; the code repo has 23 merged pull requests and 101 commits on the dev branch. The chart is Jira items assigned per person (from the Jira dashboard export, 23 Nov; 646 items in all, most of the backlog not yet assigned), so the work is spread across all five of us.\n" +
+        "Here's how the work has gone. 30 Sep: project brief and PRD version 1. 4–8 Oct: three surveys, 46 responses. 15 Oct: personas, user stories and the backlog (PRD version 6), and the first code commit the same day. 22 Oct: the backlog imported into Jira. 28 Oct: organiser portal wireframes. 18–20 Nov: sign-in and the database built, and the stack fixed in PRD version 7. 23 Nov: every document checked against the code. 24–30 Nov: the dev site moved to real Cognito log-in, and the deployed API connected to its own database, with migrations run on every dev deploy.\n" +
+        "Jira shows 63 items done (Jira export, 23 Nov); the code repo has 33 merged pull requests and 115 commits on the dev branch (1 Dec). The chart is Jira items assigned per person (from the same Jira export, 23 Nov; 646 items in all, most of the backlog not yet assigned), so the work is spread across all five of us.\n" +
         "Be ready to open: the Jira board, the Google Doc version history, and the GitHub repo. Hand over to Damian."
     );
   }
@@ -616,7 +619,7 @@ async function main() {
     await node(c2, r1, nw, nh, "FaDoorOpen", "API Gateway", "HTTP API", built);
     await node(c2, r2, nw, nh, "FaUserLock", "Cognito", "sign-in, roles", built);
     await node(c3, r1, nw, nh * 2 + 0.45, "FaServer", "NestJS API", "one Lambda\n\nchecks token and role", built);
-    await node(c4, r1, nw4, nh, "FaDatabase", "PostgreSQL", "Prisma", built);
+    await node(c4, r1, nw4, nh, "FaDatabase", "PostgreSQL", "Neon · Prisma", built);
     await node(c4, r2, nw4, nh, "FaPlusCircle", "Planned", "realtime, push, payments", plan);
     const k = P.text, m1 = r1 + nh / 2, m2 = r2 + nh / 2;
     arrow(s, c1 + nw + 0.03, m1, c2 - 0.03, m1, P.muted, { dash: "dash" });
@@ -645,10 +648,10 @@ async function main() {
     s.addNotes(
       "SPEAKER: Yevan (about 45 seconds).\n" +
         "Tezera is serverless on AWS in the Mumbai region (ap-south-1). The web portal is Next.js 16 on Amplify Hosting; the mobile app will be Flutter. Both call one NestJS API that runs as a single Lambda (Node 24, ARM64) behind an API Gateway HTTP API. Its 5 routes today: /, /health, /health/db, /me and /organiser/ping.\n" +
-        "Sign-in is Amazon Cognito: email with a password, or phone with an SMS code every time, and one Cognito group per role. The API's guards check the token and the group on every route. The main database is PostgreSQL 16 through Prisma.\n" +
+        "Sign-in is Amazon Cognito: email with a password, or phone with an SMS code every time, and one Cognito group per role. The API's guards check the token and the group on every route. The main database is PostgreSQL through Prisma, hosted on Neon for the dev site; the Lambda reads the database address from Parameter Store when it starts.\n" +
         "Solid boxes are built on the dev branch; dashed ones are chosen but not built yet: DynamoDB for chat and the feed, WebSockets for live updates, SQS, S3 + CloudFront, FCM push, SES email, the PayHere sandbox and Bedrock for the AI map draft.\n" +
-        "Delivery: GitHub Actions runs CI on every pull request; AWS CDK deploys the API through an OIDC role; Amplify builds each branch's own site and Cognito pool: main → www.tezera.lk, dev → dev.tezera.lk.\n" +
-        "Known gap, if asked: the deployed Lambda doesn't yet get its database URL and Cognito IDs; a fix is written and waiting to merge, and the database host isn't chosen."
+        "Delivery: GitHub Actions runs CI, including the tests, on every pull request; before each dev deploy it applies new Prisma migrations to the Neon database, then AWS CDK deploys the API through an OIDC role; Amplify builds each branch's own site and Cognito pool: main → www.tezera.lk, dev → dev.tezera.lk.\n" +
+        "If asked: the dev API has been connected to its database since 30 Nov (pull requests #34 and #35: Parameter Store, Prisma engine in the bundle, migrations in CI), and request validation is switched on. The live site (main) has no database step yet."
     );
   }
   {
@@ -717,64 +720,120 @@ async function main() {
     );
   }
 
-  // ================= 05 DEMO, PROGRESS, NEXT (attendee light) =================
-  S = "05 Demo and next steps";
+  // ================= 05 DESIGN, PROGRESS, NEXT (attendee light) =================
+  // No live demo in the talk (user, 1 Dec 2026): three design slides instead, from the code on dev.
+  S = "05 Design and next steps";
   sec(S);
   {
+    // Brand foundations: the three role palettes as the web code holds them, and the two typefaces.
     const s = add("ATT", S);
     const P = PAL.ATT;
-    title(s, "Live walkthrough");
-    const urls = [
-      ["FaGlobe", "www.tezera.lk", "Landing page"],
-      ["FaLaptopCode", "dev.tezera.lk", "Sign-up and portal"],
-      ["FaFigma", "Figma", "[Figma link]"],
+    title(s, "One brand, a palette for each role");
+    // Values from apps/web/src/components/Palette.module.css on dev (same as the brand manual's light palettes).
+    const roles = [
+      ["Organisers", "and admins", { t: "282829", b: "FFFFFF", p: "526C80", s: "70A98D", a: "6F908B" }],
+      ["Vendors", "and freelancers", { t: "050316", b: "E9E7E2", p: "70A992", s: "658095", a: "B6C3A7" }],
+      ["Attendees", "consumers in the PRD", { t: "392F3D", b: "F7F0ED", p: "D77E70", s: "F09EB4", a: "E5C76C" }],
     ];
-    for (let i = 0; i < urls.length; i++) {
-      const [ic, u, d] = urls[i];
-      const y = TOP + 0.1 + i * 1.6;
-      box(s, MX, y, 5.4, 1.38, P.card, { shadow: true });
-      await iconTile(s, MX + 0.3, y + 0.33, 0.72, P.p, ic, P.text);
-      text(s, u, MX + 1.3, y + 0.22, 3.9, 0.5, { size: 22, bold: true, color: P.text });
-      text(s, d, MX + 1.3, y + 0.74, 3.9, 0.42, { size: 17, color: P.muted });
-    }
-    const steps = ["Landing page", "Sign up", "My events", "Hiring", "Figma screens"];
-    const sx = 7.0;
-    steps.forEach((h, i) => {
-      const y = TOP + 0.1 + i * 0.93;
-      if (i < steps.length - 1) line(s, sx + 0.3, y + 0.6, sx + 0.3, y + 0.93, P.muted, { w: 2 });
-      tile(s, sx, y, 0.6, P.text);
-      text(s, String(i + 1), sx, y, 0.6, 0.6, { size: 18, bold: true, color: "FFFFFF", align: "center", valign: "middle" });
-      text(s, h, sx + 0.85, y, 4.5, 0.6, { size: 22, bold: true, color: P.text, valign: "middle" });
+    const cw = 7.3, ch = 1.3, gap = 0.15, sw = 0.66;
+    roles.forEach(([name, sub, c], i) => {
+      const y = TOP + i * (ch + gap);
+      box(s, MX, y, cw, ch, P.card, { shadow: true });
+      text(s, name, MX + 0.3, y + 0.28, 2.4, 0.42, { size: 20, bold: true, color: P.text });
+      text(s, sub, MX + 0.3, y + 0.72, 2.4, 0.36, { size: 15, color: P.muted });
+      ["t", "b", "p", "s", "a"].forEach((k, j) => {
+        const x = MX + 2.85 + j * 0.88;
+        tile(s, x, y + 0.16, sw, c[k], "8C8A93");
+        text(s, k, x, y + 0.88, sw, 0.3, { size: 14, bold: true, color: P.muted, align: "center" });
+      });
     });
+    text(s, "t text  ·  b background  ·  p primary  ·  s secondary  ·  a accent", MX, TOP + 3 * (ch + gap) + 0.02, cw, 0.34, { size: 14, color: P.muted });
+    // Type and tokens
+    const tx = 8.2, tw = W - MX - tx, th = BOTTOM - TOP - 0.05;
+    box(s, tx, TOP, tw, th, P.card, { shadow: true });
+    text(s, "Aa", tx + 0.35, TOP + 0.2, 1.5, 1.1, { head: true, size: 60, color: P.text, valign: "middle" });
+    text(s, "Bricolage Grotesque", tx + 1.95, TOP + 0.35, tw - 2.1, 0.4, { size: 17, bold: true, color: P.text });
+    text(s, "Headings", tx + 1.95, TOP + 0.77, tw - 2.1, 0.36, { size: 15, color: P.muted });
+    text(s, "Aa", tx + 0.35, TOP + 1.45, 1.5, 1.1, { size: 60, color: P.text, valign: "middle" });
+    text(s, "Instrument Sans", tx + 1.95, TOP + 1.6, tw - 2.1, 0.4, { size: 17, bold: true, color: P.text });
+    text(s, "Body text", tx + 1.95, TOP + 2.02, tw - 2.1, 0.36, { size: 15, color: P.muted });
+    line(s, tx + 0.35, TOP + 2.8, tx + tw - 0.35, TOP + 2.8, "D9CCC7", { w: 1.25 });
+    box(s, tx + 0.35, TOP + 3.1, tw - 0.7, 0.58, P.tint, { r: 0.1, line: "D9CCC7", lineW: 1 });
+    s.addText('data-palette="ven"', { x: tx + 0.35, y: TOP + 3.1, w: tw - 0.7, h: 0.58, margin: 0, fontFace: "Consolas", fontSize: 17, color: P.text, align: "center", valign: "middle" });
+    text(s, "One attribute recolours a whole screen.", tx + 0.35, TOP + 3.85, tw - 0.7, 0.75, { size: 17, color: P.text });
     s.addNotes(
-      "SPEAKER: Reshan (about 2 minutes, live).\n" +
-        "Switch to the browser. Have these tabs open before the viva: www.tezera.lk, dev.tezera.lk/signup, dev.tezera.lk/organiser/events, dev.tezera.lk/organiser/hiring, and the Figma file.\n" +
-        "1. Landing page (www.tezera.lk, main branch): scroll through the three roles, purpose and team.\n" +
-        "2. Sign-up (dev): show the role cards, the date of birth with the 16+ rule, and the Google button (say it isn't wired yet).\n" +
-        "3. Organiser portal, My events: Colombo Music Fest shows 'Running late, 6:45 PM', a draft, and reviews to write. Say this is preview mode on sample data; the 'View as' box switches role.\n" +
-        "4. Hiring: verified providers in rank order, the leaderboard, Post a job.\n" +
-        "5. Figma: the high-fidelity screens the portal follows, including screens not built yet.\n" +
-        "Landing page: the newer design (pixel-art stage, Sign up / See how it works) is on dev.tezera.lk; www.tezera.lk shows the older one until dev is merged into main. Demo whichever the team agrees on and change the first card to match.\n" +
-        "Never demo preview mode on www.tezera.lk: it only exists on dev. If the network fails, the next two slides are screenshots of the same screens."
+      "SPEAKER: Reshan (about 40 seconds).\n" +
+        "Our brand manual sets one palette for each role, and the web code holds the same values (Palette.module.css): text, background, primary, secondary and accent. Organisers, and admins for now, get slate blue; vendors and freelancers share green, an inverse of the organiser palette on purpose; attendees get coral, pink and gold.\n" +
+        "Type: Bricolage Grotesque for headings and Instrument Sans for body text. Both are open-licence fonts, served from our own site.\n" +
+        "In the code, a wrapper sets data-palette to org, ven or att, and every component reads generic colour variables, so one attribute recolours a whole screen. White text only sits on the organiser slate; on vendor green and attendee coral we use dark text, to stay above the 4.5:1 contrast minimum.\n" +
+        "Light theme only for now; the dark values are kept for later. A shared design system package is still a backlog item (EN-07)."
     );
   }
-  for (const [ttl, a, b, ca, cb, note] of [
-    ["Backup: landing page and sign-up", "landing", "signup", "Landing page", "Sign-up", "Screenshots from dev.tezera.lk, 23 Nov 2026: the new landing page ('Every event in Sri Lanka, in ONE place', sign up or see how it works) and sign-up (one role per account, 16+ check)."],
-    ["Backup: organiser portal", "orgevents", "orghiring", "My events", "Hiring", "Preview mode on dev.tezera.lk with sample data, 23 Nov 2026: My events (live status, a draft, reviews to write) and Hiring (verified providers in rank order, a leaderboard)."],
-  ]) {
+  {
+    // Landing page: the hero and one stop per role, captured from dev.tezera.lk.
     const s = add("ATT", S);
     const P = PAL.ATT;
-    title(s, ttl);
-    const iw = (CW - 0.4) / 2;
-    const imgs = [await shot(a), await shot(b)];
-    const ihMax = Math.max(...imgs.map((m) => iw * m.ratio));
-    for (const [i, c] of [[0, ca], [1, cb]]) {
-      const x = MX + i * (iw + 0.4), ih = iw * imgs[i].ratio;
-      s.addImage({ data: imgs[i].data, x, y: TOP + 0.2, w: iw, h: ih });
-      box(s, x, TOP + 0.2, iw, ih, null, { line: P.muted, lineW: 1, r: 0.1 });
-      text(s, c, x, TOP + ihMax + 0.4, iw, 0.45, { size: 20, bold: true, color: P.text });
+    title(s, "Landing page: one LED stage, a stop per role");
+    const hero = await shot("landing-hero");
+    const hw = 7.45, hh = hw * hero.ratio;
+    s.addImage({ data: hero.data, x: MX, y: TOP + 0.05, w: hw, h: hh });
+    box(s, MX, TOP + 0.05, hw, hh, null, { line: P.muted, lineW: 1, r: 0.06 });
+    text(s, "Hero: one call to action, Sign up", MX, TOP + hh + 0.2, hw, 0.36, { size: 16, color: P.muted });
+    const stops = [
+      ["landing-organisers", "Organisers", "Run the whole show."],
+      ["landing-vendors", "Vendors", "Open for business."],
+      ["landing-attendees", "Attendees", "Never miss a moment."],
+    ];
+    const rx = MX + hw + 0.35, iw = 2.5;
+    for (let i = 0; i < stops.length; i++) {
+      const [f, name, line2] = stops[i];
+      const im = await shot(f);
+      const y = TOP + 0.05 + i * 1.6, ih = iw * im.ratio;
+      s.addImage({ data: im.data, x: rx, y, w: iw, h: ih });
+      box(s, rx, y, iw, ih, null, { line: P.muted, lineW: 1, r: 0.05 });
+      text(s, name, rx + iw + 0.2, y + 0.2, W - MX - rx - iw - 0.2, 0.4, { size: 18, bold: true, color: P.text });
+      text(s, line2, rx + iw + 0.2, y + 0.62, W - MX - rx - iw - 0.2, 0.7, { size: 15, color: P.muted });
     }
-    s.addNotes("SPEAKER: Reshan. Backup only: use if the live demo can't load. " + note);
+    s.addNotes(
+      "SPEAKER: Reshan (about 45 seconds).\n" +
+        "The landing page is one dark LED stage, drawn on a canvas. As you scroll, a camera flies between stops: the hero, why Tezera, who's in the show, then one stop per role (organisers, vendors, freelancers and attendees), then our purpose, the team and sign-up.\n" +
+        "Each role stop lights the wall in that role's colours, lifted so they read as light on the dark stage, and shows a real portal screen with its main features. The hero has one coral call to action, Sign up, and a second button, See how it works.\n" +
+        "Details if asked: an entry gate lets visitors choose sound or quiet, and the lights follow a playlist of royalty-free Pixabay tracks; on phones the role stops become one swipeable stop and smaller images load; reduced-motion settings are respected. All the copy sits in JSON files and is rendered on the server, so the page reads without the animation.\n" +
+        "Captured from dev.tezera.lk on 1 Dec 2026; www.tezera.lk gets this version when dev is merged into main."
+    );
+  }
+  {
+    // Portal UI: the same sign-up and portal screens in each role's palette (a role x screen grid).
+    const s = add("ATT", S);
+    const P = PAL.ATT;
+    title(s, "Same screens, recoloured by role");
+    const lw = 1.25, cg = 0.25, cw = (CW - lw - 2 * cg) / 3, ih = cw * 0.5625;
+    const cols = [
+      ["Organiser", PAL.ORG.deep, "FFFFFF", "organiser"],
+      ["Vendor", PAL.VEN.p, PAL.VEN.text, "vendor"],
+      ["Attendee", P.coralTint, P.text, "attendee"],
+    ];
+    const r1 = TOP + 0.62, r2 = r1 + ih + 0.22;
+    text(s, "Sign-up", MX, r1, lw - 0.1, ih, { size: 18, bold: true, color: P.text, valign: "middle" });
+    text(s, "Portal", MX, r2, lw - 0.1, ih, { size: 18, bold: true, color: P.text, valign: "middle" });
+    for (let i = 0; i < cols.length; i++) {
+      const [name, fill, tc, f] = cols[i];
+      const x = MX + lw + i * (cw + cg);
+      box(s, x, TOP, cw, 0.46, fill, { r: 0.23 });
+      text(s, name, x, TOP, cw, 0.46, { size: 17, bold: true, color: tc, align: "center", valign: "middle" });
+      for (const [y, n] of [[r1, "signup-" + f], [r2, "portal-" + f]]) {
+        const im = await shot(n);
+        s.addImage({ data: im.data, x, y, w: cw, h: ih });
+        box(s, x, y, cw, ih, null, { line: P.muted, lineW: 1, r: 0.05 });
+      }
+    }
+    s.addNotes(
+      "SPEAKER: Reshan (about 40 seconds).\n" +
+        "The web portal uses one kit of components for every role. Top row, sign-up: the brand panel and the selected role card take the colour of the role being joined. Bottom row, the portal shell: top bar with search, a sidebar with General and the role's own tools, a main column and a right column. Same layout for every role, recoloured.\n" +
+        "The sign-up kit has role cards, a stepper, a six-digit code input, chip groups, a file drop for verification documents, a password field and the Google button. The portal pages follow the team's Figma high-fidelity screens.\n" +
+        "The organiser area has the most screens so far: events, hiring, payments, reviews and more, on sample data until the portal is connected to the API. Vendor and attendee accounts get the same shell with their own dashboard and empty states for now.\n" +
+        "Captured on 1 Dec 2026 from the dev branch running locally in preview mode (sample data; the 'View as' box at the bottom right switches role). dev.tezera.lk itself now needs a real log-in."
+    );
   }
   {
     const s = add("ATT", S);
@@ -794,8 +853,8 @@ async function main() {
     text(s, [{ text: "8", options: { bold: true } }, { text: " built   ", options: {} }, { text: "56", options: { bold: true } }, { text: " partly built", options: {} }], MX, by + bh + 0.12, 6, 0.4, { size: 17, color: P.text });
     text(s, [{ text: "410", options: { bold: true } }, { text: " to do", options: {} }], W - MX - 3, by + bh + 0.12, 3, 0.4, { size: 17, color: P.text, align: "right" });
     const cols = [
-      ["Built", "FaCheck", P.deep, "FFFFFF", ["Landing page", "Sign-up and sign-in", "Portal screens", "API and user table"]],
-      ["Not yet", "FaHourglassHalf", P.a, P.text, ["Database host", "Real data in portal", "Mobile app", "Live updates, payments"]],
+      ["Built", "FaCheck", P.deep, "FFFFFF", ["Landing page", "Sign-up and log-in", "Portal screens", "API on its database"]],
+      ["Not yet", "FaHourglassHalf", P.a, P.text, ["Portal on real data", "Live site database", "Mobile app", "Live updates, payments"]],
     ];
     const cw = (CW - 0.4) / 2, cy = 3.25, chh = BOTTOM - cy;
     for (let i = 0; i < 2; i++) {
@@ -811,9 +870,9 @@ async function main() {
     }
     s.addNotes(
       "SPEAKER: Reshan (about 30 seconds).\n" +
-        "In backlog terms, 64 of our 474 tasks are in the code on the dev branch (23 Nov): 8 fully built and 56 partly built, mostly screens on sample data.\n" +
-        "Built: the landing page is live at www.tezera.lk; sign-up and sign-in work through Cognito (email + password, or phone + SMS code); the organiser portal screens exist on sample data; the API runs on Lambda with five routes and token and role checks, writing a users table in PostgreSQL through a Prisma migration; CI runs on every pull request and the API deploys from GitHub.\n" +
-        "Not yet: the deployed Lambda still needs its settings (the fix is written and waiting to merge), we haven't chosen the database host, the portal still reads sample data, the vendor, freelancer and admin areas are empty pages, the Flutter app hasn't started, and live updates, chat, push and sandbox payments are still to build."
+        "In backlog terms, 64 of our 474 tasks were in the code at our last full check of the work items against the dev branch (23 Nov): 8 fully built and 56 partly built, mostly screens on sample data. Since then the deployed API has been connected to its database; the count is updated at the next check.\n" +
+        "Built: the landing page (www.tezera.lk; the newer stage version is on dev.tezera.lk); sign-up and log-in through Cognito (email + password, or phone + SMS code), now required on the dev site too; the organiser portal screens on sample data; the API on Lambda with five routes, token and role checks and request validation, writing a users table in a Neon PostgreSQL database; CI runs the tests on every pull request, and each dev deploy applies the database migrations first.\n" +
+        "Not yet: the portal still reads sample data, the live site (main) has no database yet, the vendor, freelancer and admin areas are mostly empty states, the Flutter app hasn't started, and live updates, chat, push and sandbox payments are still to build."
     );
   }
   {
@@ -841,7 +900,7 @@ async function main() {
     });
     s.addNotes(
       "SPEAKER: Reshan (about 30 seconds).\n" +
-        "Next sprint we connect the portal to real data: merge the API settings fix, choose the database host and move the portal from sample data to the API; and we start the Flutter app.\n" +
+        "Next sprint we connect the portal to real data: move the portal pages from sample data to the API, and give the live site (main) its own database; and we start the Flutter app.\n" +
         "Then we build in thin slices: publish and find an event first, then hiring, bookings and reviews, the venue map and map builder, sandbox payments (a Should) and admin and moderation.\n" +
         "The ATP ends with a live pilot: one or two partner organisers run a real event on Tezera with the vendors they already use, giving us our first reviews and SDG 8 measures. After the ATP, ticketing and QR entry come first, then real payments once the legal steps are done, then hiring for private events. After the pilot the group decides whether to take Tezera further.\n" +
         "Thank you. Hand back to the whole team for questions."
@@ -856,7 +915,7 @@ async function main() {
     const P = PAL.ORG;
     s.addImage({ data: logo, x: MX, y: 0.62, w: 0.95, h: 0.95 });
     text(s, "Thank you.", MX - 0.03, 1.9, 7.6, 1.35, { head: true, size: 88, color: P.text, valign: "middle" });
-    text(s, "Questions?", MX, 3.25, 7.6, 0.8, { head: true, size: 44, color: P.deep, valign: "middle" });
+    text(s, "tezera.lk", MX, 3.25, 7.6, 0.8, { head: true, size: 44, color: P.deep, valign: "middle" });
     text(s, "Every event in Sri Lanka, in one place.", MX, 4.15, 7.6, 0.5, { size: 24, color: P.text });
     const pills = [["FaGoogleDrive", "Version history", 2.7], ["FaJira", "Jira board", 2.2], ["FaGithub", "GitHub", 1.85]];
     let px = MX;
@@ -875,7 +934,7 @@ async function main() {
     ]);
     s.addNotes(
       "ALL. Thank you. We're happy to take questions.\n" +
-        "Each of us will be asked about our own contribution. Have open and ready: the Google Doc version history, the Jira board (space TES on tezera.atlassian.net), and the GitHub repos (Tezera-LK/tezera for code, Tezera-LK/ATP for the docs)."
+        "Each of us will be asked about our own contribution. Have open and ready: the Google Doc version history, the Jira board (space TES on tezera.atlassian.net), and the GitHub repos (Tezera-LK/tezera for code, Tezera-LK/ATP for the docs). If the examiners ask to see the product, www.tezera.lk and dev.tezera.lk are live (dev needs a real log-in)."
     );
   }
 
