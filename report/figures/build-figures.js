@@ -17,53 +17,172 @@ function text(x, y, lines, opts = {}) {
 }
 
 // ---------- Onion model ----------
+// Stakeholders are chips coloured by their role in Table 15. Arrows show the main interactions.
+// An arrow that ends on the 'Our system' line acts on tezera as a whole.
+// Angles are degrees clockwise from the top. Keep the top (0°) clear of arrows: the ring titles sit there.
+const ROLES = {
+  functional: { name: 'Functional beneficiary', stroke: '#2b6a8a', fill: '#e4eff5' },
+  operational: { name: 'Operational beneficiary', stroke: '#2f6b40', fill: '#e2f0e5' },
+  financial: { name: 'Financial beneficiary', stroke: '#8a5a0c', fill: '#fbefd9' },
+  social: { name: 'Social beneficiary', stroke: '#6a4b98', fill: '#efe8f7' },
+  regulatory: { name: 'Regulatory', stroke: '#7d4426', fill: '#f6e9e1' },
+  experts: { name: 'Experts', stroke: '#1f6f6c', fill: '#dff1f0' },
+  neighbour: { name: 'Neighbouring system', stroke: '#45525f', fill: '#eef1f4' },
+  negative: { name: 'Negative stakeholder', stroke: '#a3322a', fill: '#fbe8e6' },
+};
 function onion() {
-  const W = 1100, H = 1100, cx = 550, cy = 560;
-  const rings = [
-    { r: 520, fill: '#eef1ec', stroke: '#9fb3a2', title: 'Wider environment' },
-    { r: 395, fill: '#e3ebe4', stroke: '#83a08a', title: 'Containing system' },
-    { r: 265, fill: '#d3e2d6', stroke: '#5f8a6b', title: 'Our system' },
-    { r: 130, fill: '#2f5d43', stroke: '#2f5d43', title: '' },
-  ];
-  let s = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}' width='${W}' height='${H}'>\n<rect width='100%' height='100%' fill='#ffffff'/>\n`;
-  for (const g of rings) s += `<circle cx='${cx}' cy='${cy}' r='${g.r}' fill='${g.fill}' stroke='${g.stroke}' stroke-width='2'/>\n`;
-  // ring titles at the top of each band
-  s += text(cx, cy - 520 + 26, 'WIDER ENVIRONMENT', { size: 15, weight: 700, fill: '#4c6652' });
-  s += text(cx, cy - 395 + 24, 'CONTAINING SYSTEM', { size: 15, weight: 700, fill: '#40604a' });
-  s += text(cx, cy - 265 + 24, 'OUR SYSTEM', { size: 15, weight: 700, fill: '#2f5d43' });
-  s += text(cx, cy - 18, 'tezera', { size: 34, weight: 700, fill: '#ffffff' });
-  s += text(cx, cy + 22, ['mobile app and', 'web portal'], { size: 14, fill: '#e9f0ea' });
+  const W = 1640, cx = 820, cy = 820, H = 1830;
+  const R = { core: 150, our: 370, con: 610, wide: 800 };
+  const NAME = 23, SUB = 16, LAB = 17.5;
+  const rad = (a) => a * Math.PI / 180;
+  const at = (r, a) => [cx + r * Math.sin(rad(a)), cy - r * Math.cos(rad(a))];
 
-  const place = (items, r, start, span) => {
-    let out = '';
-    items.forEach((it, i) => {
-      const a = (start + (span * (i + 0.5)) / items.length) * Math.PI / 180;
-      const x = cx + r * Math.sin(a), y = cy - r * Math.cos(a);
-      out += text(x.toFixed(1), y.toFixed(1), it.l, { size: 13.5, weight: it.neg ? 600 : 500, fill: it.neg ? '#a3322a' : '#1d1b16', italic: !!it.neg });
-    });
-    return out;
+  // chips: [id, ring radius, angle, role, name lines, sub line]
+  const chipSpec = [
+    // Our system: people who use or run the product
+    ['dev', 262, 315, 'operational', ['Development', 'team'], '5 students'],
+    ['adm', 262, 45, 'operational', ['Admins'], 'platform staff'],
+    ['ven', 268, 100, 'functional', ['Vendors'], ''],
+    ['org', 262, 160, 'functional', ['Organisers'], ''],
+    ['fre', 268, 220, 'functional', ['Freelancers'], ''],
+    ['con', 288, 270, 'functional', ['Consumers'], 'attendees'],
+    // Containing system: services and groups Tezera works with
+    ['alr', 500, 18, 'neighbour', ['Alerts'], 'Dialog e-SMS, FCM, SES'],
+    ['aws', 505, 65, 'neighbour', ['AWS'], 'hosting, sign-in'],
+    ['pay', 505, 108, 'neighbour', ['PayHere'], 'sandbox'],
+    ['vnu', 500, 150, 'neighbour', ['Venues'], 'and venue staff'],
+    ['tkt', 500, 188, 'neighbour', ['Ticket', 'sellers'], ''],
+    ['ig', 505, 222, 'neighbour', ['Instagram,', 'WhatsApp'], ''],
+    ['pil', 500, 318, 'operational', ['Pilot partner', 'organisers'], ''],
+    // Wider environment
+    ['inv', 705, 10, 'financial', ['Future investors'], 'after the pilot'],
+    ['cbsl', 700, 45, 'regulatory', ['Central Bank', 'of Sri Lanka'], ''],
+    ['dpa', 678, 88, 'regulatory', ['Data Protection', 'Authority'], ''],
+    ['ird', 695, 130, 'regulatory', ['Inland Revenue', 'Department'], ''],
+    ['caa', 700, 168, 'regulatory', ['Consumer Affairs', 'Authority'], ''],
+    ['law', 700, 205, 'experts', ['Lawyer and', 'accountant'], 'before real money'],
+    ['sdgp', 695, 240, 'experts', ['SDGP', 'assessors'], ''],
+    ['ind', 690, 270, 'social', ['Sri Lankan', 'event industry'], ''],
+    ['cmp', 680, 298, 'negative', ['Competing', 'platforms'], 'MyTickets, WeddingArcade'],
+    ['scam', 705, 338, 'negative', ['Fake organisers,', 'scammers'], ''],
+  ];
+  const C = {};
+  for (const [id, r, a, role, lines, sub] of chipSpec) {
+    const [x, y] = at(r, a);
+    const longest = Math.max(...lines.map((l) => l.length * NAME * 0.55), sub ? sub.length * SUB * 0.52 : 0);
+    const w = Math.round(longest + 28), h = Math.round(lines.length * NAME * 1.15 + (sub ? SUB * 1.3 : 0) + 18);
+    C[id] = { id, x, y, w, h, a, role, lines, sub };
+  }
+
+  // arrows: from -> to; an end is a chip id, 'core', or 'ring' (the 'Our system' line, radial to the other end)
+  // t = where the label sits along the arrow (0 = start), off = label offset sideways in px
+  const arrows = [
+    { f: 'dev', to: 'core', l: ['build and run'] },
+    { f: 'adm', to: 'core', l: ['verify,', 'moderate'] },
+    { f: 'org', to: 'core', l: ['publish events'], t: 0.45 },
+    { f: 'con', to: 'core', l: ['find events,', "mark 'Going'"], off: -72 },
+    { f: 'org', to: 'ven', l: ['hire,', 'rent stalls'] },
+    { f: 'org', to: 'fre', l: ['hire'] },
+    { f: 'ring', to: 'alr', l: ['sends alerts'], off: 62 },
+    { f: 'aws', to: 'ring', l: ['hosts'], off: -30 },
+    { f: 'pay', to: 'ring', l: ['payment', 'results'], off: 36 },
+    { f: 'vnu', to: 'org', l: ['floor plans'], off: -58 },
+    { f: 'ring', to: 'tkt', l: ['links to'], off: 50 },
+    { f: 'ring', to: 'ig', l: ['shares', 'event links'], off: 64 },
+    { f: 'pil', to: 'dev', l: ['test, give', 'feedback'], off: 58 },
+    { f: 'cbsl', to: 'ring', l: ['payment rules'], t: 0.42 },
+    { f: 'dpa', to: 'ring', l: ['data rules'], t: 0.42 },
+    { f: 'ird', to: 'ring', l: ['tax rules'], t: 0.42 },
+    { f: 'caa', to: 'ring', l: ['e-commerce', 'rules'], t: 0.42 },
+    { f: 'law', to: 'ring', l: ['advise'], t: 0.42 },
+    { f: 'sdgp', to: 'ring', l: ['assess'], t: 0.42 },
+    { f: 'ring', to: 'ind', l: ['wider reach', '(SDG 8)'], t: 0.58 },
+    { f: 'cmp', to: 'ring', l: ['compete', 'for users'], t: 0.42, neg: true },
+    { f: 'scam', to: 'ring', l: ['fake events,', 'deposits'], t: 0.42, neg: true },
+  ];
+
+  // point where the ray from the chip centre towards (px, py) leaves the chip (plus a gap)
+  const chipEdge = (c, px, py, gap = 7) => {
+    const dx = px - c.x, dy = py - c.y;
+    const k = Math.min((c.w / 2 + gap) / Math.abs(dx || 1e-9), (c.h / 2 + gap) / Math.abs(dy || 1e-9));
+    return [c.x + dx * k, c.y + dy * k];
   };
-  // Our system: people who use or run the product
-  s += place([
-    { l: ['Organisers'] }, { l: ['Vendors'] }, { l: ['Freelancers'] }, { l: ['Consumers', '(attendees)'] },
-    { l: ['Admins', '(platform staff)'] }, { l: ['Tezera', 'development team'] },
-  ], 198, 28, 360);
-  // Containing system: systems and groups that interact with the product
-  s += place([
-    { l: ['AWS cloud services', '(Cognito, Lambda, S3)'] }, { l: ['PayHere', '(sandbox gateway)'] }, { l: ['Dialog e-SMS'] },
-    { l: ['Firebase Cloud', 'Messaging, Amazon SES'] }, { l: ['Instagram and', 'WhatsApp (sharing)'] },
-    { l: ['External ticket sellers', '(linked from events)'] }, { l: ['Pilot partner', 'organisers'] }, { l: ['Venues and', 'venue staff'] },
-  ], 330, 22, 360);
-  // Wider environment
-  s += place([
-    { l: ['Central Bank', 'of Sri Lanka'] }, { l: ['Data Protection', 'Authority (PDPA)'] }, { l: ['Inland Revenue', 'Department'] },
-    { l: ['Consumer Affairs', 'Authority'] }, { l: ['SDGP supervisors', 'and assessors'] }, { l: ['Lawyer and accountant', '(before real money)'] },
-    { l: ['Sri Lankan event', 'industry (SDG 8)'] }, { l: ['Competing platforms', '(MyTickets, WeddingArcade)'], neg: true },
-    { l: ['Fake organisers', 'and ticket scammers'], neg: true }, { l: ['Future investors', '(after the pilot)'] },
-  ], 458, 18, 360);
+  const endPoint = (end, other) => {
+    if (end === 'core' || end === 'ring') {
+      const o = C[other];
+      const d = Math.hypot(o.x - cx, o.y - cy), r = end === 'core' ? R.core + 6 : R.our;
+      return [cx + ((o.x - cx) / d) * r, cy + ((o.y - cy) / d) * r];
+    }
+    return null;
+  };
+
+  let s = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}' width='${W}' height='${H}'>\n<rect width='100%' height='100%' fill='#ffffff'/>\n`;
+  s += `<defs>` +
+    `<marker id='ar' viewBox='0 0 12 12' refX='11' refY='6' markerWidth='11' markerHeight='11' markerUnits='userSpaceOnUse' orient='auto'><path d='M0,0 L12,6 L0,12 Z' fill='#2b3440'/></marker>` +
+    `<marker id='arneg' viewBox='0 0 12 12' refX='11' refY='6' markerWidth='11' markerHeight='11' markerUnits='userSpaceOnUse' orient='auto'><path d='M0,0 L12,6 L0,12 Z' fill='#a3322a'/></marker>` +
+    `</defs>\n`;
+  const rings = [
+    { r: R.wide, fill: '#f1f4f0', stroke: '#9fb3a2' },
+    { r: R.con, fill: '#e5ece6', stroke: '#83a08a' },
+    { r: R.our, fill: '#d2e1d5', stroke: '#4f7d5c' },
+    { r: R.core, fill: '#2f5d43', stroke: '#2f5d43' },
+  ];
+  for (const g of rings) s += `<circle cx='${cx}' cy='${cy}' r='${g.r}' fill='${g.fill}' stroke='${g.stroke}' stroke-width='${g.r === R.our ? 3 : 2}'/>\n`;
+
+  // arrows (under the chips and labels)
+  const labels = [];
+  for (const ar of arrows) {
+    const fc = C[ar.f], tc = C[ar.to];
+    const fromCentre = fc ? [fc.x, fc.y] : null, toCentre = tc ? [tc.x, tc.y] : null;
+    let p1 = endPoint(ar.f, ar.to), p2 = endPoint(ar.to, ar.f);
+    if (!p1) p1 = chipEdge(fc, ...(toCentre || p2));
+    if (!p2) p2 = chipEdge(tc, ...(fromCentre || p1));
+    const col = ar.neg ? '#a3322a' : '#2b3440';
+    s += `<line x1='${p1[0].toFixed(1)}' y1='${p1[1].toFixed(1)}' x2='${p2[0].toFixed(1)}' y2='${p2[1].toFixed(1)}' stroke='${col}' stroke-width='2.2'${ar.neg ? " stroke-dasharray='9 6'" : ''} marker-end='url(#${ar.neg ? 'arneg' : 'ar'})'/>\n`;
+    const t = ar.t ?? 0.5, off = ar.off || 0;
+    const len = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
+    const nx = -(p2[1] - p1[1]) / len, ny = (p2[0] - p1[0]) / len;
+    labels.push({ x: p1[0] + (p2[0] - p1[0]) * t + nx * off, y: p1[1] + (p2[1] - p1[1]) * t + ny * off, l: ar.l, neg: ar.neg });
+  }
+  for (const lb of labels) {
+    const w = Math.max(...lb.l.map((l) => l.length)) * LAB * 0.52 + 16, h = lb.l.length * LAB * 1.2 + 8;
+    s += `<rect x='${(lb.x - w / 2).toFixed(1)}' y='${(lb.y - h / 2).toFixed(1)}' width='${w.toFixed(1)}' height='${h.toFixed(1)}' rx='6' fill='#ffffff' fill-opacity='0.94' stroke='${lb.neg ? '#e3b3ae' : '#c9d3cb'}'/>\n`;
+    s += text(lb.x.toFixed(1), lb.y.toFixed(1), lb.l, { size: LAB, lh: LAB * 1.2, fill: lb.neg ? '#8f2a22' : '#2b3440', italic: !!lb.neg }) + '\n';
+  }
+
+  // chips
+  for (const c of Object.values(C)) {
+    const ro = ROLES[c.role], neg = c.role === 'negative';
+    s += `<rect x='${(c.x - c.w / 2).toFixed(1)}' y='${(c.y - c.h / 2).toFixed(1)}' width='${c.w}' height='${c.h}' rx='10' fill='${ro.fill}' stroke='${ro.stroke}' stroke-width='2.2'/>\n`;
+    const nameH = c.lines.length * NAME * 1.15, total = nameH + (c.sub ? SUB * 1.3 : 0);
+    const top = c.y - total / 2;
+    s += text(c.x.toFixed(1), (top + nameH / 2).toFixed(1), c.lines, { size: NAME, lh: NAME * 1.15, weight: 700, fill: neg ? '#8f2a22' : '#1d1b16', italic: neg }) + '\n';
+    if (c.sub) s += text(c.x.toFixed(1), (top + nameH + SUB * 0.7).toFixed(1), c.sub, { size: SUB, fill: '#3f4a44' }) + '\n';
+  }
+
+  // ring titles on solid bands at the top of each ring
+  const title = (r, label, fill) => {
+    const w = label.length * 11.5 + 36, y = cy - r + 22;
+    return `<rect x='${cx - w / 2}' y='${y - 15}' width='${w}' height='30' rx='15' fill='${fill}'/>` +
+      text(cx, y + 1, label, { size: 17, weight: 700, fill: '#ffffff' }) + '\n';
+  };
+  s += title(R.wide, 'WIDER ENVIRONMENT', '#6f8a75') + title(R.con, 'CONTAINING SYSTEM', '#557a5f') + title(R.our, 'OUR SYSTEM', '#2f5d43');
+  s += text(cx, cy - 24, 'tezera', { size: 50, weight: 700, fill: '#ffffff' });
+  s += text(cx, cy + 30, ['mobile app and', 'web portal'], { size: 18, lh: 22, fill: '#e9f0ea' });
+
   // legend
-  s += `<rect x='20' y='${H - 74}' width='16' height='16' fill='#d3e2d6' stroke='#5f8a6b'/>` + text(44, H - 66, 'Stakeholder group', { size: 13, anchor: 'start' });
-  s += text(20, H - 38, 'Red italic = negative stakeholder', { size: 13, anchor: 'start', fill: '#a3322a', italic: true });
+  const ly = 2 * cy + 40;
+  s += text(40, ly, 'Stakeholder role (Table 15)', { size: 17, weight: 700, anchor: 'start' });
+  Object.values(ROLES).forEach((ro, i) => {
+    const x = 40 + (i % 4) * 300, y = ly + 38 + Math.floor(i / 4) * 38;
+    s += `<rect x='${x}' y='${y - 12}' width='34' height='24' rx='6' fill='${ro.fill}' stroke='${ro.stroke}' stroke-width='2.2'/>`;
+    s += text(x + 46, y, ro.name, { size: 17, anchor: 'start' });
+  });
+  const ax = 1240;
+  s += text(ax, ly, 'Arrows', { size: 17, weight: 700, anchor: 'start' });
+  s += `<line x1='${ax}' y1='${ly + 38}' x2='${ax + 56}' y2='${ly + 38}' stroke='#2b3440' stroke-width='2.2' marker-end='url(#ar)'/>` + text(ax + 70, ly + 38, 'interaction', { size: 17, anchor: 'start' });
+  s += `<line x1='${ax}' y1='${ly + 76}' x2='${ax + 56}' y2='${ly + 76}' stroke='#a3322a' stroke-width='2.2' stroke-dasharray='9 6' marker-end='url(#arneg)'/>` + text(ax + 70, ly + 76, 'harm or competition', { size: 17, anchor: 'start', fill: '#8f2a22' });
+  s += text(40, ly + 128, "An arrow that ends on the 'Our system' line acts on tezera as a whole.", { size: 16, anchor: 'start', fill: '#3f4a44', italic: true });
   s += `</svg>\n`;
   return s;
 }
