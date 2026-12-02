@@ -7,7 +7,7 @@ param([string]$PngDir = "")
 
 $ErrorActionPreference = "Stop"
 $deck = Join-Path $PSScriptRoot "Tezera Viva.pptx"
-$tmp = Join-Path $env:TEMP ("tezera-viva-" + [guid]::NewGuid().ToString() + ".pptx")
+$tmp = Join-Path (Get-Item -LiteralPath $env:TEMP).FullName ("tezera-viva-" + [guid]::NewGuid().ToString() + ".pptx")
 
 $pp = New-Object -ComObject PowerPoint.Application
 try {
@@ -26,5 +26,5 @@ try {
     $pp.Quit()
     [System.Runtime.InteropServices.Marshal]::ReleaseComObject($pp) | Out-Null
 }
-Move-Item -Force $tmp $deck
+Move-Item -Force -LiteralPath $tmp -Destination $deck
 Write-Output ("Saved with embedded fonts: " + $deck)
