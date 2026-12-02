@@ -188,9 +188,7 @@ async function main() {
     ]);
     s.addNotes(
       "SPEAKER: Navindu (opening, about 15 seconds).\n" +
-        "Good morning. We are Tezera: a mobile app and web portal that brings every event in Sri Lanka into one place. " +
-        "Organisers hire vendors and freelancers, fill stalls and share the venue map; attendees find events and each other. " +
-        "Five of us will each present one part, then we're happy to take questions."
+        "Good morning. We are Tezera: a mobile app and web portal that brings every event in Sri Lanka into one place. Five of us will each present one part, then we're happy to take questions."
     );
   }
   {
@@ -215,8 +213,7 @@ async function main() {
     });
     s.addNotes(
       "SPEAKER: Navindu (about 15 seconds).\n" +
-        "Damian is our Product Owner and Danella is our Scrum Master; Navindu, Reshan and Yevan are the development team. " +
-        "The order on this slide is the order we'll speak in. " +
+        "Damian is our Product Owner and Danella is our Scrum Master; Navindu, Reshan and Yevan are the development team. We'll speak in the order on this slide.\n" +
         "[Team: change the split here and in the notes if you divide the talk differently.]"
     );
   }
@@ -250,11 +247,10 @@ async function main() {
     text(s, "17 of 26", 8.65, 3.0, 3.8, 1.0, { head: true, size: 60, color: P.text });
     text(s, "attendees missed an event because they heard too late", 8.65, 4.1, 3.75, 1.5, { size: 22, color: P.text });
     s.addNotes(
-      "SPEAKER: Navindu (about 40 seconds).\n" +
-        "Running a large event in Sri Lanka today means juggling five channels that don't talk to each other: promotion on Instagram, tickets on a separate site, hiring by word of mouth, a venue layout nobody sees before the day, and updates in WhatsApp groups.\n" +
-        "Nothing carries over from one event to the next: a photographer who does great work at a festival has no record the next organiser can check.\n" +
-        "Our surveys (4–8 Oct, 46 responses) backed this up: 17 of 26 attendees have missed an event because they heard too late; all 7 organisers find vendors through personal contacts; 9 of 13 vendors and freelancers name last-minute cancellations as a top problem.\n" +
-        "If asked about sample size: the responses came from our own networks, so we treat them as signals, not market measurements."
+      "SPEAKER: Navindu (about 35 seconds).\n" +
+        "Running a large event in Sri Lanka today means juggling five channels that don't talk to each other: Instagram for promotion, a separate ticket site, hiring by word of mouth, a paper layout, and WhatsApp groups for updates.\n" +
+        "Our surveys (4–8 Oct, 46 responses) backed this up: 17 of 26 attendees have missed an event because they heard too late, and all 7 organisers find vendors through personal contacts.\n" +
+        "If asked: 9 of 13 vendors and freelancers name last-minute cancellations as a top problem. The responses came from our own networks, so we treat them as signals, not market measurements."
     );
   }
   {
@@ -284,10 +280,10 @@ async function main() {
       text(s, b, x + 1.15, y + 0.78, cw - 1.3, 0.4, { size: 16, color: P.muted });
     }
     s.addNotes(
-      "SPEAKER: Navindu (about 35 seconds).\n" +
-        "Tezera puts the four jobs in one mobile app and web portal: events and promotion (event pages with live status, a feed you can share to Instagram and WhatsApp), a hiring marketplace (booking requests or job posts with quotes, and stall slots), community (a board for every event, chat, announcements and public Q&A), and venue maps (organisers build them, attendees search them).\n" +
-        "The modules feed each other: every event creates demand for photographers, DJs, stalls and sound; completed jobs create reviews on both sides; reviews let the next organiser hire on track record instead of contacts; and the event boards keep people talking until the next event.\n" +
-        "Ticketing, seats and QR entry are deliberately out of the ATP release: they come first after it."
+      "SPEAKER: Navindu (about 30 seconds).\n" +
+        "Tezera puts four modules in one app and web portal: events, with live status and sharing; hiring, with booking requests, job posts and stall slots; community, with a board for every event, chat and Q&A; and venue maps.\n" +
+        "They feed each other: every event creates hiring, completed jobs create reviews, and reviews let the next organiser hire on track record instead of contacts.\n" +
+        "If asked: ticketing, seats and QR entry are deliberately out of the ATP release; they come first after it."
     );
   }
   {
@@ -326,9 +322,9 @@ async function main() {
     box(s, tx, ry0, W - MX - tx, 5 * (rowH + 0.12) - 0.12, P.text);
     text(s, "Nobody else does all four in one place.", tx + 0.3, ry0, W - MX - tx - 0.6, 5 * (rowH + 0.12) - 0.12, { head: true, size: 26, color: "FFFFFF", valign: "middle" });
     s.addNotes(
-      "SPEAKER: Navindu (about 30 seconds).\n" +
-        "We checked today's workarounds and the Sri Lankan and global platforms (desk research, Sept–Oct 2026). Social media gives some community but no structured hiring or reviews. Sri Lankan ticket sites (MyTickets, TicketsMinistry, ClickTickets, BookMyShow LK) stop at tickets, with only partial community or maps. Wedding and DJ directories (WedMeGood, WeddingArcade, DJBooking.lk) stop at listings. Eventeny in the US is the closest match, but it has no provider reviews or community. Eventbrite and Meetup cover tickets or groups only.\n" +
-        "Nobody combines hiring, verified reviews, community and venue maps. Ticketing is 'Later' for us on purpose: local sites already do it well."
+      "SPEAKER: Navindu (about 25 seconds).\n" +
+        "We checked Sri Lankan and global platforms. Ticket sites stop at tickets, wedding and DJ directories stop at listings, and Eventeny in the US, the closest match, has no provider reviews or community. Nobody combines hiring, verified reviews, community and venue maps.\n" +
+        "If asked: desk research, Sept–Oct 2026. Ticket sites: MyTickets, TicketsMinistry, ClickTickets, BookMyShow LK. Directories: WedMeGood, WeddingArcade, DJBooking.lk. Eventbrite and Meetup cover tickets or groups only. Ticketing is 'Later' for us on purpose: local sites already do it well."
     );
   }
   {
@@ -374,9 +370,9 @@ async function main() {
     }
     s.addNotes(
       "SPEAKER: Navindu (about 35 seconds).\n" +
-        "Our WOW factor is the interactive venue map. 18 of 26 attendees have struggled to find something at an event, and only 1 of 7 organisers shares a digital map.\n" +
-        "On Tezera, an attendee types 'kottu', sees which stall sells it and at what price, and finds it on the map. Organisers build that map themselves: upload a floor plan, snap zones and stalls into place, to scale. An AI-drafted first version is a stretch goal (a Could).\n" +
-        "Two more things make Tezera different: reviews only come from completed bookings, in both directions, so reputation is earned; and money goes straight to each payee's own merchant account, so Tezera never holds funds. In the ATP, payments run in PayHere's sandbox only.\n" +
+        "Our WOW factor is the venue map you can search. 18 of 26 attendees have struggled to find something at an event, and only 1 of 7 organisers shares a digital map.\n" +
+        "On Tezera, an attendee types 'kottu', sees which stall sells it and at what price, and finds it on the map. Organisers build that map themselves: upload a floor plan, snap zones and stalls into place, to scale.\n" +
+        "If asked: an AI-drafted first map is a stretch goal (a Could). Reviews only come from completed bookings, in both directions. Money goes straight to each payee's own merchant account, so Tezera never holds funds; in the ATP, payments run in PayHere's sandbox only.\n" +
         "Hand over to Danella."
     );
   }
@@ -429,10 +425,11 @@ async function main() {
     }
     text(s, "[n] sprints so far", 9.6, 6.05, W - MX - 9.6, 0.5, { size: 16, color: P.muted, align: "right", valign: "middle" });
     s.addNotes(
-      "SPEAKER: Danella (about 45 seconds).\n" +
-        "We run Scrum. Damian is the Product Owner: he owns the PRD and decides the order of the backlog, and accepts finished work. I'm the Scrum Master: I run the sprint events and the Jira board, and clear blockers. Navindu, Reshan and Yevan form the development team: they plan, build and test each sprint's work.\n" +
-        "Each sprint is [x] weeks: planning, daily stand-ups, a review and a retrospective. [Fill in: sprint length, how many sprints so far, when and where stand-ups happen.]\n" +
-        "The backlog lives in Jira (space TES), code goes through GitHub pull requests into dev and then main, the report is a Google Doc whose version history we can show, and the high-fidelity screens are in Figma."
+      "SPEAKER: Danella (about 35 seconds).\n" +
+        "We run Scrum. Damian is the Product Owner: he owns the PRD, decides the order of the backlog and accepts finished work. I'm the Scrum Master: I run the sprint events and the Jira board, and clear blockers. Navindu, Reshan and Yevan plan, build and test each sprint's work.\n" +
+        "Each sprint is [x] weeks: planning, daily stand-ups, a review and a retrospective.\n" +
+        "[Fill in: sprint length, how many sprints so far, when and where stand-ups happen.]\n" +
+        "If asked: the backlog lives in Jira (space TES); code goes through GitHub pull requests into dev and then main; the report is a Google Doc whose version history we can show; the high-fidelity screens are in Figma."
     );
   }
   {
@@ -472,9 +469,10 @@ async function main() {
       valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false, barGapWidthPct: 55, catAxisLineShow: false,
     });
     s.addNotes(
-      "SPEAKER: Danella (about 45 seconds).\n" +
-        "Here's how the work has gone. 30 Sep: project brief and PRD version 1. 4–8 Oct: three surveys, 46 responses. 15 Oct: personas, user stories and the backlog (PRD version 6), and the first code commit the same day. 22 Oct: the backlog imported into Jira. 28 Oct: organiser portal wireframes. 18–20 Nov: sign-in and the database built, and the stack fixed in PRD version 7. 23 Nov: every document checked against the code. 24–30 Nov: the dev site moved to real Cognito log-in, and the deployed API connected to its own database, with migrations run on every dev deploy.\n" +
-        "Jira shows 63 items done (Jira export, 23 Nov); the code repo has 33 merged pull requests and 115 commits on the dev branch (1 Dec). The chart is Jira items assigned per person (from the same Jira export, 23 Nov; 646 items in all, most of the backlog not yet assigned), so the work is spread across all five of us.\n" +
+      "SPEAKER: Danella (about 35 seconds).\n" +
+        "In nine weeks we went from a brief to running code. PRD version 1 on 30 September, three surveys in early October, the backlog and our first commit on 15 October, Jira a week later, then wireframes, sign-in, and by 30 November an API on its own database.\n" +
+        "Jira shows 63 items done; the code repo has 33 merged pull requests and 115 commits on dev. The work is spread across all five of us.\n" +
+        "If asked: Jira figures and the per-person chart come from the Jira export of 23 Nov (646 items in all, most not yet assigned); GitHub figures from 1 Dec. On 23 Nov every document was checked against the code.\n" +
         "Be ready to open: the Jira board, the Google Doc version history, and the GitHub repo. Hand over to Damian."
     );
   }
@@ -508,9 +506,9 @@ async function main() {
       bx += w;
     });
     s.addNotes(
-      "SPEAKER: Damian (about 40 seconds).\n" +
-        "Every requirement traces back to evidence. 46 survey responses gave us 12 recommendations (R1 to R12), all accepted by the team on 15 October. The PRD now holds 105 requirements, each with a MoSCoW priority: 66 Must, 21 Should, 6 Could and 12 Later (mostly ticketing, after the ATP). The SRS turns them into 67 functional and 21 non-functional requirements and 20 use cases.\n" +
-        "Five Musts that show the product: AC-01 one verified role per account, 16 and over; EV-02 organisers can postpone or cancel and everyone going is told; HR-03 booking requests carry the full brief and budget; RV-02 reviews open only once a booking is marked complete; VM-10 attendees search stalls by item and find them on the map."
+      "SPEAKER: Damian (about 35 seconds).\n" +
+        "Every requirement traces back to evidence. 46 survey answers gave us 12 recommended changes, R1 to R12, all accepted on 15 October. The PRD now holds 105 requirements, each with a MoSCoW priority: 66 Must, 21 Should, 6 Could and 12 Later, mostly ticketing after the ATP. The SRS turns them into 20 use cases.\n" +
+        "If asked: the SRS has 67 functional and 21 non-functional requirements. Five Musts that show the product: AC-01 one verified role per account, 16 and over; EV-02 organisers can postpone or cancel and everyone going is told; HR-03 booking requests carry the full brief and budget; RV-02 reviews open only once a booking is complete; VM-10 attendees search stalls by item and find them on the map."
     );
   }
   {
@@ -554,11 +552,9 @@ async function main() {
       text(s, d, x + 0.2, sy + 0.95, cw - 0.4, sh - 1.05, { size: 16, color: P.text });
     });
     s.addNotes(
-      "SPEAKER: Damian (about 40 seconds).\n" +
-        "We turned the survey segments into eight personas: two consumers, two organisers, three vendors and freelancers, and an admin. When needs conflict, we design for the three primaries first.\n" +
-        "Tharushi Fernando, the weekend regular, finds events on Instagram, plans in WhatsApp and wants live updates when things run late; 17 of 26 attendees have missed an event by hearing too late. Ashan Wijesinghe, the festival organiser, fills stalls by phone and spreadsheet and shares the layout only through signs on the day; only 1 of 7 organisers shares a digital map. Nuwan Silva, a freelance photographer, gets work by referral and has waited three months to be paid; 11 of 13 providers want payment terms before anything else.\n" +
-        "The other five, along the bottom: Kavindu Perera, the careful planner, checks an event and its organiser are real before paying. Dilini Jayawardena plans weddings and corporate events and needs reliable providers beyond her own contacts. Fathima Rizvi runs a food stall and wants stall fees and terms in writing. Pradeep Rajaratnam supplies sound and lighting and needs technical details and timings before he quotes. Sanduni Herath is the trust and safety admin: she checks verification documents and clears the report queue.\n" +
-        "Names and ages are invented, marked 'assumed' in the personas document; goals and evidence are survey counts. Fathima's and Sanduni's personas rest on thin evidence (few caterers surveyed; admins not surveyed)."
+      "SPEAKER: Damian (about 35 seconds).\n" +
+        "We turned the survey segments into eight personas, and design for three first. Tharushi, an attendee, wants live updates on the day: 17 of 26 attendees have missed an event by hearing too late. Ashan, a festival organiser, fills stalls by phone and spreadsheet: only 1 of 7 organisers shares a map. Nuwan, a photographer, waited three months to be paid: 11 of 13 providers want payment terms first.\n" +
+        "If asked: the other five are Kavindu (checks an event is real before paying), Dilini (weddings and corporate events, needs reliable providers), Fathima (food stall, wants terms in writing), Pradeep (sound and lighting, needs technical details before quoting) and Sanduni (admin, checks verification documents). Names and ages are invented, marked 'assumed'; goals and evidence are survey counts. Fathima and Sanduni rest on thin evidence."
     );
   }
   {
@@ -590,10 +586,10 @@ async function main() {
       text(s, facts[i][1], rx + 0.75, y, rw - 0.75, 0.52, { size: 20, bold: true, color: P.text, valign: "middle" });
     }
     s.addNotes(
-      "SPEAKER: Damian (about 40 seconds).\n" +
-        "The backlog has 15 epics, 95 stories and 474 tasks: 1,165 story points, proposed on a Fibonacci scale from 1 to 8 (a 5 is about one data model with its endpoints, checks and tests). Every user story is in it, plus the PRD requirements that had no story yet and the set-up work the features depend on.\n" +
-        "Thirteen epics are Must. Sandbox payments (green) is a Should, and the ticketing epic is planned for after the ATP. We build in thin end-to-end slices: foundations first, then publish and find an event, then hiring.\n" +
-        "It's been live in Jira (space TES) since 22 October; we can open the board. Hand over to Yevan."
+      "SPEAKER: Damian (about 30 seconds).\n" +
+        "The backlog has 15 epics, 95 stories and 474 tasks: 1,165 story points. Thirteen epics are Must; sandbox payments, in green, is a Should. We build in thin end-to-end slices: foundations first, then publish and find an event, then hiring. It's been live in Jira since 22 October.\n" +
+        "If asked: points are proposed on a Fibonacci scale from 1 to 8 (a 5 is about one data model with its endpoints, checks and tests). The ticketing epic is planned for after the ATP. The backlog holds every user story, the PRD requirements that had no story yet, and the set-up work features depend on.\n" +
+        "Hand over to Yevan."
     );
   }
 
@@ -646,12 +642,11 @@ async function main() {
     line(s, MX + 1.5, 6.35, MX + 2.0, 6.35, P.muted, { w: 1.75, dash: "dash" });
     text(s, "planned", MX + 2.1, 6.2, 1.2, 0.3, { size: 14, color: P.text, valign: "middle" });
     s.addNotes(
-      "SPEAKER: Yevan (about 45 seconds).\n" +
-        "Tezera is serverless on AWS in the Mumbai region (ap-south-1). The web portal is Next.js 16 on Amplify Hosting; the mobile app will be Flutter. Both call one NestJS API that runs as a single Lambda (Node 24, ARM64) behind an API Gateway HTTP API. Its 5 routes today: /, /health, /health/db, /me and /organiser/ping.\n" +
-        "Sign-in is Amazon Cognito: email with a password, or phone with an SMS code every time, and one Cognito group per role. The API's guards check the token and the group on every route. The main database is PostgreSQL through Prisma, hosted on Neon for the dev site; the Lambda reads the database address from Parameter Store when it starts.\n" +
-        "Solid boxes are built on the dev branch; dashed ones are chosen but not built yet: DynamoDB for chat and the feed, WebSockets for live updates, SQS, S3 + CloudFront, FCM push, SES email, the PayHere sandbox and Bedrock for the AI map draft.\n" +
-        "Delivery: GitHub Actions runs CI, including the tests, on every pull request; before each dev deploy it applies new Prisma migrations to the Neon database, then AWS CDK deploys the API through an OIDC role; Amplify builds each branch's own site and Cognito pool: main → www.tezera.lk, dev → dev.tezera.lk.\n" +
-        "If asked: the dev API has been connected to its database since 30 Nov (pull requests #34 and #35: Parameter Store, Prisma engine in the bundle, migrations in CI), and request validation is switched on. The live site (main) has no database step yet."
+      "SPEAKER: Yevan (about 40 seconds).\n" +
+        "Tezera is serverless on AWS in the Mumbai region. The web portal is Next.js on Amplify Hosting; the mobile app will be Flutter. Both call one NestJS API, a single Lambda behind an API Gateway HTTP API.\n" +
+        "Sign-in is Amazon Cognito, with one group per role, and the API checks the token and the group on every route. The database is PostgreSQL through Prisma, on Neon for the dev site. Solid boxes are built; dashed ones are planned.\n" +
+        "If asked: Next.js 16; the Lambda runs Node 24 on ARM64, with 5 routes today: /, /health, /health/db, /me and /organiser/ping. Planned: DynamoDB for chat and the feed, WebSockets, SQS, S3 + CloudFront, FCM push, SES email, the PayHere sandbox and Bedrock for the AI map draft.\n" +
+        "If asked about delivery: GitHub Actions runs CI and the tests on every pull request and applies Prisma migrations before each dev deploy; AWS CDK deploys the API through an OIDC role; Amplify builds each branch's site and Cognito pool (main → www.tezera.lk, dev → dev.tezera.lk). The dev API has been on its database since 30 Nov (pull requests #34 and #35); the live site (main) has no database step yet."
     );
   }
   {
@@ -671,10 +666,10 @@ async function main() {
     box(s, rx, 4.35, rw, 1.9, P.a, { r: 0.14 });
     text(s, "Both hiring routes end in one step: confirm a booking with terms.", rx + 0.28, 4.35, rw - 0.5, 1.9, { size: 19, bold: true, color: P.text, valign: "middle" });
     s.addNotes(
-      "SPEAKER: Yevan (about 35 seconds).\n" +
-        "Our SRS describes 20 use cases, drawn in three UML use case diagrams: events and venue maps; hiring, stalls and test payments (shown); and accounts, community and admin. In this one an organiser can send a direct booking request (UC-007) or post a job and compare quotes (UC-008); both include UC-019, confirm a booking with terms, so the brief, the price and the payment terms are always recorded. Making a test payment (UC-009) extends that, through the PayHere sandbox, an external system. Stall applications are UC-010.\n" +
-        "Every use case has a full description in the report, Tables 16.1 to 16.20, and the use cases page links each one to its PRD rows and user stories. Other diagrams in the portfolio: the stakeholder onion model, the actor diagram and the architecture diagram.\n" +
-        "The diagram's own labels are small on a projector: point to the ovals as you talk, or open report/figures/fig-uc-hiring-stalls-payments.png full screen."
+      "SPEAKER: Yevan (about 30 seconds).\n" +
+        "Our SRS describes 20 use cases in three UML diagrams. This one shows hiring, stalls and test payments. An organiser can send a direct booking request, or post a job and compare quotes. Both include one step, confirm a booking with terms, so the brief, the price and the payment terms are always recorded.\n" +
+        "If asked: UC-007 booking request, UC-008 job post, UC-019 confirm with terms; UC-009 test payment extends it through the PayHere sandbox; UC-010 stall applications. Full descriptions are in the report, Tables 16.1 to 16.20.\n" +
+        "The labels are small on a projector: point to the ovals as you talk, or open report/figures/fig-uc-hiring-stalls-payments.png full screen."
     );
   }
   {
@@ -712,10 +707,9 @@ async function main() {
     msg("NestJS API", "PostgreSQL", y, "Create user row"); y += step;
     msg("NestJS API", "Web portal", y, "Profile and role", { ret: true });
     s.addNotes(
-      "SPEAKER: Yevan (about 35 seconds).\n" +
-        "This sequence diagram is sign-up as it runs in our code today. The user picks one role and gives an email or phone number and a birthdate. Cognito's pre-sign-up trigger checks the role and that the person is 16 or over. Cognito sends a six-digit code by email or SMS; once it's confirmed, the post-confirmation trigger adds the account to its role group.\n" +
-        "Phone accounts have no password: Cognito sends an SMS code at every log-in. Google sign-in (AC-11, a Should) is only a button for now.\n" +
-        "The portal then calls GET /me with the access token. The NestJS guard verifies the token with aws-jwt-verify, and on the first request the API creates the user's row in PostgreSQL. The role always comes from the Cognito group, never from the request body.\n" +
+      "SPEAKER: Yevan (about 30 seconds).\n" +
+        "This is sign-up as it runs in our code today. The user picks a role and gives an email or phone number and a birthdate. Cognito checks the role and that they're 16 or over, sends a six-digit code, then adds the account to its role group. The portal calls GET /me; the API checks the token and creates the user's row. The role always comes from Cognito, never from the request.\n" +
+        "If asked: phone accounts have no password, just an SMS code at every log-in. Google sign-in (AC-11, a Should) is only a button for now. The token check uses aws-jwt-verify.\n" +
         "Hand over to Reshan."
     );
   }
@@ -762,11 +756,9 @@ async function main() {
     s.addText('data-palette="ven"', { x: tx + 0.35, y: TOP + 3.1, w: tw - 0.7, h: 0.58, margin: 0, fontFace: "Consolas", fontSize: 17, color: P.text, align: "center", valign: "middle" });
     text(s, "One attribute recolours a whole screen.", tx + 0.35, TOP + 3.85, tw - 0.7, 0.75, { size: 17, color: P.text });
     s.addNotes(
-      "SPEAKER: Reshan (about 40 seconds).\n" +
-        "Our brand manual sets one palette for each role, and the web code holds the same values (Palette.module.css): text, background, primary, secondary and accent. Organisers, and admins for now, get slate blue; vendors and freelancers share green, an inverse of the organiser palette on purpose; attendees get coral, pink and gold.\n" +
-        "Type: Bricolage Grotesque for headings and Instrument Sans for body text. Both are open-licence fonts, served from our own site.\n" +
-        "In the code, a wrapper sets data-palette to org, ven or att, and every component reads generic colour variables, so one attribute recolours a whole screen. White text only sits on the organiser slate; on vendor green and attendee coral we use dark text, to stay above the 4.5:1 contrast minimum.\n" +
-        "Light theme only for now; the dark values are kept for later. A shared design system package is still a backlog item (EN-07)."
+      "SPEAKER: Reshan (about 30 seconds).\n" +
+        "Our brand manual sets one palette per role, and the web code holds the same values: slate blue for organisers and admins, green for vendors and freelancers, and coral, pink and gold for attendees. Headings use Bricolage Grotesque, body text Instrument Sans. In the code, one attribute, data-palette, recolours a whole screen.\n" +
+        "If asked: values in Palette.module.css; vendor green is an inverse of the organiser palette on purpose. White text sits only on organiser slate; vendor green and attendee coral take dark text, to stay above 4.5:1 contrast. Both fonts are open-licence, served from our own site. Light theme only for now; a shared design system package is backlog item EN-07."
     );
   }
   {
@@ -795,11 +787,9 @@ async function main() {
       text(s, line2, rx + iw + 0.2, y + 0.62, W - MX - rx - iw - 0.2, 0.7, { size: 15, color: P.muted });
     }
     s.addNotes(
-      "SPEAKER: Reshan (about 45 seconds).\n" +
-        "The landing page is one dark LED stage, drawn on a canvas. As you scroll, a camera flies between stops: the hero, why Tezera, who's in the show, then one stop per role (organisers, vendors, freelancers and attendees), then our purpose, the team and sign-up.\n" +
-        "Each role stop lights the wall in that role's colours, lifted so they read as light on the dark stage, and shows a real portal screen with its main features. The hero has one coral call to action, Sign up, and a second button, See how it works.\n" +
-        "Details if asked: an entry gate lets visitors choose sound or quiet, and the lights follow a playlist of royalty-free Pixabay tracks; on phones the role stops become one swipeable stop and smaller images load; reduced-motion settings are respected. All the copy sits in JSON files and is rendered on the server, so the page reads without the animation.\n" +
-        "Captured from dev.tezera.lk on 1 Dec 2026; www.tezera.lk gets this version when dev is merged into main."
+      "SPEAKER: Reshan (about 35 seconds).\n" +
+        "The landing page is one dark LED stage. As you scroll, a camera flies between stops: the hero, why Tezera, then one stop per role, then our purpose, the team and sign-up. Each role stop lights the wall in that role's colours and shows a real portal screen. The hero has one call to action: Sign up.\n" +
+        "If asked: an entry gate offers sound or quiet, and the lights follow royalty-free Pixabay tracks; on phones the role stops become one swipeable stop; reduced-motion settings are respected; the copy sits in JSON and renders on the server. Captured from dev.tezera.lk on 1 Dec 2026; www.tezera.lk gets this version when dev is merged into main."
     );
   }
   {
@@ -828,11 +818,9 @@ async function main() {
       }
     }
     s.addNotes(
-      "SPEAKER: Reshan (about 40 seconds).\n" +
-        "The web portal uses one kit of components for every role. Top row, sign-up: the brand panel and the selected role card take the colour of the role being joined. Bottom row, the portal shell: top bar with search, a sidebar with General and the role's own tools, a main column and a right column. Same layout for every role, recoloured.\n" +
-        "The sign-up kit has role cards, a stepper, a six-digit code input, chip groups, a file drop for verification documents, a password field and the Google button. The portal pages follow the team's Figma high-fidelity screens.\n" +
-        "The organiser area has the most screens so far: events, hiring, payments, reviews and more, on sample data until the portal is connected to the API. Vendor and attendee accounts get the same shell with their own dashboard and empty states for now.\n" +
-        "Captured on 1 Dec 2026 from the dev branch running locally in preview mode (sample data; the 'View as' box at the bottom right switches role). dev.tezera.lk itself now needs a real log-in."
+      "SPEAKER: Reshan (about 30 seconds).\n" +
+        "The web portal uses one kit of components for every role. Top row, sign-up: the brand panel and role card take the colour of the role being joined. Bottom row, the portal shell: the same layout for every role, recoloured. The organiser area has the most screens so far, on sample data until the portal connects to the API.\n" +
+        "If asked: the sign-up kit has role cards, a stepper, a six-digit code input, chip groups, a file drop for verification documents, a password field and the Google button. Portal pages follow the team's Figma high-fidelity screens. Captured on 1 Dec 2026 from dev running locally in preview mode; dev.tezera.lk itself needs a real log-in."
     );
   }
   {
@@ -869,10 +857,9 @@ async function main() {
       });
     }
     s.addNotes(
-      "SPEAKER: Reshan (about 30 seconds).\n" +
-        "In backlog terms, 64 of our 474 tasks were in the code at our last full check of the work items against the dev branch (23 Nov): 8 fully built and 56 partly built, mostly screens on sample data. Since then the deployed API has been connected to its database; the count is updated at the next check.\n" +
-        "Built: the landing page (www.tezera.lk; the newer stage version is on dev.tezera.lk); sign-up and log-in through Cognito (email + password, or phone + SMS code), now required on the dev site too; the organiser portal screens on sample data; the API on Lambda with five routes, token and role checks and request validation, writing a users table in a Neon PostgreSQL database; CI runs the tests on every pull request, and each dev deploy applies the database migrations first.\n" +
-        "Not yet: the portal still reads sample data, the live site (main) has no database yet, the vendor, freelancer and admin areas are mostly empty states, the Flutter app hasn't started, and live updates, chat, push and sandbox payments are still to build."
+      "SPEAKER: Reshan (about 25 seconds).\n" +
+        "At our last full check, 64 of our 474 tasks were in the code: 8 built and 56 partly built, mostly screens on sample data. Built: the landing page, sign-up and log-in, the organiser screens, and the API on its database. Not yet: real data in the portal, the mobile app, live updates and payments.\n" +
+        "If asked: that check was against the dev branch on 23 Nov; the API was connected to its database after it, so the count is updated at the next check. The live site (main) has no database yet; the vendor, freelancer and admin areas are mostly empty states."
     );
   }
   {
@@ -900,10 +887,9 @@ async function main() {
     });
     s.addNotes(
       "SPEAKER: Reshan (about 30 seconds).\n" +
-        "Next sprint we connect the portal to real data: move the portal pages from sample data to the API, and give the live site (main) its own database; and we start the Flutter app.\n" +
-        "Then we build in thin slices: publish and find an event first, then hiring, bookings and reviews, the venue map and map builder, sandbox payments (a Should) and admin and moderation.\n" +
-        "The ATP ends with a live pilot: one or two partner organisers run a real event on Tezera with the vendors they already use, giving us our first reviews and SDG 8 measures. After the ATP, ticketing and QR entry come first, then real payments once the legal steps are done, then hiring for private events. After the pilot the group decides whether to take Tezera further.\n" +
-        "Thank you. Hand back to the whole team for questions."
+        "Next sprint we move the portal from sample data to the API, give the live site its own database, and start the Flutter app. Then thin slices: events, hiring, the venue map, sandbox payments and admin. The ATP ends with a live pilot: one or two partner organisers run a real event on Tezera. After the ATP, ticketing comes first, then real payments.\n" +
+        "If asked: the pilot gives our first reviews and SDG 8 measures. Real payments come only once the legal steps are done, then hiring for private events. After the pilot the group decides whether to take Tezera further.\n" +
+        "Hand back to the whole team for questions."
     );
   }
 
